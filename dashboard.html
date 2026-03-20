@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard • Website Peminjaman SARPRAS SMKN 1 PANDEGLANG</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="dashboard-page bg-canvas" data-theme="night">
+  <!-- === Space Decorations (non-interactive) === -->
+  <div class="space-sky" aria-hidden="true">
+    <div class="stars"></div>
+    <div class="stars stars2"></div>
+    <div class="stars stars3"></div>
+
+    <!-- Moon (night only) -->
+    <div class="moon" aria-hidden="true"></div>
+
+    <!-- Sun + real planes (day only) -->
+    <div class="sun" aria-hidden="true">
+      <div class="sun-core"></div>
+      <div class="sun-rays"></div>
+    </div>
+
+    <div class="real-plane rp1" aria-hidden="true"></div>
+    <div class="real-plane rp2" aria-hidden="true"></div>
+    <div class="real-plane rp3" aria-hidden="true"></div>
+    <div class="real-plane rp4" aria-hidden="true"></div>
+
+    <!-- paper plane (night only) -->
+    <div class="paper-plane" title="s"></div>
+    <div class="paper-plane p1"></div>
+    <div class="paper-plane p2"></div>
+    <div class="paper-plane p3"></div>
+    <div class="paper-plane p4"></div>
+    <div class="paper-plane p5"></div>
+    
+    <!-- mascots bottom -->
+    <div class="kids kids-left">
+      <div class="kid"></div>
+      <div class="kid"></div>
+      <div class="kid"></div>
+    </div>
+
+    <div class="kids kids-right">
+      <div class="kid"></div>
+      <div class="kid"></div>
+      <div class="kid"></div>
+    </div>
+  </div>
+  <!-- === End Decorations === -->
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="assets/logo.png" class="brand-logo" alt="Logo Aplikasi" />
+      <div class="brand-text">
+        <div class="brand-title">Website Peminjaman Alat SARPRAS</div>
+        <div class="brand-sub muted small">Sistem Inventaris & Peminjaman</div>
+      </div>
+    </div>
+
+    <div class="userbox">
+      <!-- ✅ Tombol toggle mode (ikon matahari/bulan) -->
+      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Ganti mode siang/malam" title="Ganti mode">
+        <span id="themeIcon" class="theme-icon">🌙</span>
+      </button>
+
+      <span id="sessionPill" class="pill">-</span>
+      <button id="btnLogout" class="btn bad" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="grid">
+      <aside class="sidebar card reveal">
+        <div class="card-hd">
+          <h2>Menu</h2>
+          <span id="roleTag" class="tag">-</span>
+        </div>
+
+        <div class="card-bd">
+          <nav id="menu" class="menu"></nav>
+
+          <div class="sep"></div>
+
+          <div class="kpi">
+            <div class="kpi-box"><b id="kpiAlat">0</b><span>Total Alat</span></div>
+            <div class="kpi-box"><b id="kpiPinjam">0</b><span>Total Peminjaman</span></div>
+            <div class="kpi-box"><b id="kpiDisetujui">0</b><span>Disetujui (Aktif)</span></div>
+            <div class="kpi-box"><b id="kpiTerlambat">0</b><span>Terlambat</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <section class="content card reveal">
+        <div class="card-hd">
+          <h2 id="pageTitle">Dashboard</h2>
+
+          <div class="row">
+            <button id="btnPrint" class="btn" type="button">Cetak</button>
+
+            <button id="btnAddTool" class="btn primary" type="button" style="display:none;">
+              + Tambah Barang
+            </button>
+          </div>
+        </div>
+
+        <div id="contentBody" class="card-bd"></div>
+      </section>
+    </section>
+  </main>
+
+  <!-- MODAL TAMBAH BARANG -->
+  <div class="modal" id="modalTool" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">Tambah Alat</div>
+          <div class="muted small">Hanya petugas yang bisa menambah data barang.</div>
+        </div>
+        <button class="icon-btn" id="btnCloseModal" type="button">✕</button>
+      </div>
+
+      <form id="formTool" class="modal-body">
+        <div class="form-grid">
+          <label class="field">
+            <span>Kode</span>
+            <input id="toolCode" required placeholder="A-006" />
+          </label>
+
+          <label class="field">
+            <span>Nama Barang</span>
+            <input id="toolName" required placeholder="Kamera DSLR" />
+          </label>
+
+          <label class="field">
+            <span>Kategori</span>
+            <input id="toolCategory" required placeholder="Elektronik" />
+          </label>
+
+          <label class="field">
+            <span>Kondisi</span>
+            <select id="toolCondition" required>
+              <option value="Baik">Baik</option>
+              <option value="Cukup">Cukup</option>
+              <option value="Kurang">Kurang</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Stok</span>
+            <input id="toolStock" type="number" min="1" required placeholder="5" />
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn" type="button" id="btnCancel">Batal</button>
+          <button class="btn primary" type="submit">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-title" id="toastTitle">Info</div>
+    <div class="toast-msg" id="toastMsg">-</div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="dash-footer">
+    <div class="dash-footer-inner">
+      <div class="foot-left">
+        <span class="foot-dot"></span>
+        <span>© <span id="yearNow"></span> Website Peminjaman SARPRAS SMKN 1 PANDEGLANG</span>
+      </div>
+
+      <div class="foot-right">
+        <a href="#" class="foot-link" id="footHelp">Bantuan</a>
+        <span class="foot-sep">•</span>
+        <a href="#" class="foot-link" id="footAbout">Tentang</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    App.initCommon();
+    App.guardAuth();
+    App.mountDashboard();
+
+    document.getElementById("yearNow").textContent = new Date().getFullYear();
+
+    document.getElementById("footHelp").addEventListener("click", (e)=>{
+      e.preventDefault();
+      alert("Bantuan: Gunakan menu kiri untuk navigasi. Admin/Petugas dapat menyetujui & mengonfirmasi pengembalian.");
+    });
+
+    document.getElementById("footAbout").addEventListener("click", (e)=>{
+      e.preventDefault();
+      alert("Website Peminjaman Alat SARPRAS • Versi demo");
+    });
+
+    // ✅ Theme toggle init
+    (function initThemeToggle(){
+      const body = document.body;
+      const btn = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+
+      const saved = localStorage.getItem("themeMode");
+      if(saved === "day" || saved === "night"){
+        body.setAttribute("data-theme", saved);
+      } else {
+        body.setAttribute("data-theme", "night");
+      }
+
+      function syncIcon(){
+        const mode = body.getAttribute("data-theme");
+        icon.textContent = (mode === "day") ? "☀️" : "🌙";
+      }
+      syncIcon();
+
+      btn.addEventListener("click", ()=>{
+        const mode = body.getAttribute("data-theme");
+        const next = (mode === "night") ? "day" : "night";
+        body.setAttribute("data-theme", next);
+        localStorage.setItem("themeMode", next);
+        syncIcon();
+      });
+    })();
+  </script>
+</body>
+</html>

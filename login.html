@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login • Website Peminjaman Alat Sarpras SMKN 1 PANDEGLANG</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-page" data-theme="day">
+  <main class="auth-center auth-center-true">
+    <section class="card auth-card auth-card-narrow reveal show">
+
+      <!-- Header (tanpa tombol theme) -->
+      <div class="auth-header">
+        <div class="brand">
+          <img src="assets/logo.png" class="brand-logo" alt="Logo Aplikasi" />
+          <div class="brand-text">
+            <div class="brand-title">Website Peminjaman Alat Sarpras Sekolah</div>
+            <div class="brand-sub muted small">Masuk ke sistem (Admin / Petugas / Peminjam)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="card-bd">
+        <div class="form one">
+          <div>
+            <label>Masuk sebagai</label>
+            <select id="loginRole">
+              <option value="AUTO">Auto (sesuai akun)</option>
+              <option value="ADMIN">ADMIN</option>
+              <option value="PETUGAS">PETUGAS</option>
+              <option value="PEMINJAM">PEMINJAM</option>
+            </select>
+          </div>
+
+          <div>
+            <label>Username</label>
+            <input id="loginUsername" placeholder="username" />
+          </div>
+
+          <div>
+            <label>Password</label>
+            <input id="loginPassword" type="password" placeholder="password" />
+          </div>
+        </div>
+
+        <!-- Tombol bawah (urutan lama tetap), theme sejajar di ujung kanan -->
+        <div class="row mt12" style="align-items:center;">
+          <button class="btn primary" id="btnLogin" type="button">Masuk</button>
+          <a class="btn" href="register.html">Register</a>
+          <button class="btn warn" id="btnResetDemo" type="button">Reset Demo</button>
+
+          <!-- spacer biar theme nempel kanan tanpa ngubah tombol lain -->
+          <span style="flex:1"></span>
+
+          <button class="theme-toggle" id="btnTheme" type="button" aria-label="Toggle theme">
+            <span class="theme-icon" id="themeIcon">☀️</span>
+          </button>
+        </div>
+
+        <div class="sep"></div>
+        <div class="muted small">
+          <b>Akun demo</b> <span class="mono">admin/admin123</span> •
+          <span class="mono">petugas/petugas123</span> •
+          <span class="mono">peminjam/peminjam123</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-title" id="toastTitle">Info</div>
+    <div class="toast-msg" id="toastMsg">-</div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const theme = (saved === "night" || saved === "day") ? saved : "day";
+      document.body.setAttribute("data-theme", theme);
+
+      const icon = document.getElementById("themeIcon");
+      const btn = document.getElementById("btnTheme");
+
+      function paint(t){
+        if (icon) icon.textContent = (t === "night") ? "🌙" : "☀️";
+      }
+      paint(theme);
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const now = (document.body.getAttribute("data-theme") === "night") ? "day" : "night";
+          document.body.setAttribute("data-theme", now);
+          localStorage.setItem("theme", now);
+          paint(now);
+        });
+      }
+    })();
+
+    App.initCommon();
+    App.guardGuest();
+    App.bindLoginPage();
+  </script>
+</body>
+</html>

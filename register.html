@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register • Website Peminjaman Alat SARPRAS SMKN 1 Pandeglang</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="auth-page" data-theme="day">
+  <main class="auth-center auth-center-true">
+    <section class="card auth-card-narrow reveal show">
+
+      <!-- Header (tanpa tombol theme) -->
+      <div class="auth-header">
+        <div class="brand">
+          <img src="assets/logo.png" class="brand-logo" alt="logo Aplikasi">
+          <div class="brand-text">
+            <div class="brand-title">Register</div>
+            <div class="brand-sub muted small">Buat Akun • Admin • Petugas • Peminjam</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="card-bd">
+        <div class="form">
+          <div style="grid-column:1/-1">
+            <label>Role</label>
+            <select id="regRole">
+              <option value="PEMINJAM">PEMINJAM</option>
+              <option value="PETUGAS">PETUGAS</option>
+              <option value="ADMIN">ADMIN</option>
+            </select>
+            <div class="muted small" style="margin-top:6px"></div>
+          </div>
+
+          <div style="grid-column:1/-1">
+            <label>Nama Lengkap</label>
+            <input id="regName" placeholder="Nama lengkap" />
+          </div>
+
+          <div style="grid-column:1/-1">
+            <label>Username</label>
+            <input id="regUsername" placeholder="username (unik)" />
+          </div>
+
+          <div>
+            <label>Password</label>
+            <input id="regPassword" type="password" placeholder="password" />
+          </div>
+
+          <div>
+            <label>Konfirmasi Password</label>
+            <input id="regPassword2" type="password" placeholder="ulang password" />
+          </div>
+        </div>
+
+        <!-- Tombol bawah (urutan tetap), theme sejajar di kanan -->
+        <div class="row mt12" style="align-items:center;">
+          <button class="btn primary" id="btnRegister" type="button">Register</button>
+          <a class="btn" href="login.html">Kembali</a>
+
+          <span style="flex:1"></span>
+
+          <button class="theme-toggle" id="btnTheme" type="button" aria-label="Toggle theme">
+            <span class="theme-icon" id="themeIcon">☀️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <div class="toast-title" id="toastTitle">Info</div>
+    <div class="toast-msg" id="toastMsg">-</div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <script>
+    (function () {
+      const saved = localStorage.getItem("theme");
+      const theme = (saved === "night" || saved === "day") ? saved : "day";
+      document.body.setAttribute("data-theme", theme);
+
+      const icon = document.getElementById("themeIcon");
+      const btn = document.getElementById("btnTheme");
+
+      function paint(t){
+        if (icon) icon.textContent = (t === "night") ? "🌙" : "☀️";
+      }
+      paint(theme);
+
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const now = (document.body.getAttribute("data-theme") === "night") ? "day" : "night";
+          document.body.setAttribute("data-theme", now);
+          localStorage.setItem("theme", now);
+          paint(now);
+        });
+      }
+    })();
+
+    App.initCommon();
+    App.guardGuest();
+    App.bindRegisterPage();
+  </script>
+</body>
+</html>
